@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Web3 Restaurant Finder</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+
+body{
+margin:0;
+font-family:Arial,Helvetica,sans-serif;
+background:linear-gradient(135deg,#0000CC,#99004C,#FF3399);
+color:white;
+overflow:hidden;
+}
+
+
+.multi-blink{
+font-size:36px;
+font-weight:bold;
+animation: colorBlink 1.5s infinite;
+text-shadow:0 0 10px white,0 0 20px cyan;
+}
+
+@keyframes colorBlink{
+0%{color:red;}
+20%{color:yellow;}
+40%{color:cyan;}
+60%{color:lime;}
+80%{color:magenta;}
+100%{color:red;}
+}
+
+
+header{
+padding:20px;
+text-align:center;
+background:rgba(0,0,0,0.5);
+}
+
+.container{
+padding:20px;
+max-width:1000px;
+margin:auto;
+position:relative;
+z-index:2;
+}
+
+
+.search-box{
+display:flex;
+gap:10px;
+margin-bottom:20px;
+}
+.search-box input{
+flex:1;
+padding:12px;
+border-radius:8px;
+border:none;
+font-size:16px;
+}
+.search-box button{
+padding:12px 20px;
+border-radius:8px;
+border:none;
+background:#3333FF;
+color:black;
+font-weight:bold;
+cursor:pointer;
+}
+
+
+.restaurants{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:20px;
+}
+.card{
+background:rgba(255,255,255,0.1);
+border-radius:12px;
+padding:15px;
+backdrop-filter:blur(10px);
+}
+.card h3{
+margin-top:0;
+color:#00ffd5;
+}
+
+footer{
+text-align:center;
+padding:15px;
+background:rgba(0,0,0,0.5);
+margin-top:30px;
+font-size:14px;
+position:relative;
+z-index:2;
+}
+
+
+.balloon{
+position:fixed;
+bottom:-150px;
+width:60px;
+height:80px;
+border-radius:50%;
+animation:floatUp 12s linear infinite;
+opacity:0.7;
+z-index:1;
+}
+.balloon::after{
+content:"";
+position:absolute;
+width:2px;
+height:50px;
+background:white;
+top:80px;
+left:50%;
+}
+.balloon:nth-child(1){background:red;left:10%;animation-duration:12s;}
+.balloon:nth-child(2){background:blue;left:30%;animation-duration:10s;}
+.balloon:nth-child(3){background:green;left:50%;animation-duration:14s;}
+.balloon:nth-child(4){background:yellow;left:70%;animation-duration:11s;}
+.balloon:nth-child(5){background:pink;left:90%;animation-duration:13s;}
+
+@keyframes floatUp{
+0%{bottom:-150px;}
+100%{bottom:110%;}
+}
+
+.lights{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+pointer-events:none;
+background:radial-gradient(circle, rgba(255,255,255,0.3) 2px, transparent 2px);
+background-size:50px 50px;
+opacity:0.2;
+animation:blinkLights 2s infinite alternate;
+z-index:0;
+}
+@keyframes blinkLights{
+from{opacity:0.1;}
+to{opacity:0.3;}
+}
+</style>
+</head>
+
+<body>
+
+<div class="lights"></div>
+
+<div class="balloon"></div>
+<div class="balloon"></div>
+<div class="balloon"></div>
+<div class="balloon"></div>
+<div class="balloon"></div>
+
+<header>
+<h1 class="multi-blink">🍽️ Web3 Restaurant Finder</h1>
+<p>Find Restaurants Easily</p>
+</header>
+
+<div class="container">
+
+<div class="search-box">
+<input type="text" id="searchInput" placeholder="Search restaurant name">
+<button onclick="searchRestaurant()">Search</button>
+</div>
+
+<div class="restaurants" id="restaurantList"></div>
+
+</div>
+
+<footer>
+👩‍🍳🍽️2026 MY TEAM PROJECT🍗🍨
+</footer>
+
+<script>
+const restaurants=[
+{name:"Aadhya Family Restaurant",location:"Budumpadu",cuisine:"Continental",rating:"4.5"},
+{name:"Royal Tandoor",location:"Bangalore",cuisine:"Multi-Cuisine",rating:"4.7"},
+{name:"NFT Noodles",location:"Chennai",cuisine:"Chinese",rating:"4.2"},
+{name:"Vindhu Bhojanam",location:"Guntur",cuisine:"Indian",rating:"4.6"},
+{name:"Godavari Flavours",location:"Vijayawada",cuisine:"Multi-Cuisine",rating:"4.6"},
+{name:"Palnadu Grand Kitchen",location:"Narasaraopet",cuisine:"Traditional",rating:"4.6"},
+];
+
+const restaurantList=document.getElementById("restaurantList");
+
+function displayRestaurants(list){
+restaurantList.innerHTML="";
+if(list.length===0){
+restaurantList.innerHTML="<p>No restaurants found</p>";
+return;
+}
+list.forEach(r=>{
+const card=document.createElement("div");
+card.className="card";
+card.innerHTML=
+"<h3>"+r.name+"</h3>"+
+"<p>Location: "+r.location+"</p>"+
+"<p>Cuisine: "+r.cuisine+"</p>"+
+"<p>Rating: "+r.rating+"</p>";
+restaurantList.appendChild(card);
+});
+}
+
+function searchRestaurant(){
+const value=document.getElementById("searchInput").value.toLowerCase();
+const filtered=restaurants.filter(r=>r.name.toLowerCase().includes(value));
+displayRestaurants(filtered);
+}
+
+displayRestaurants(restaurants);
+</script>
+
+</body>
+</html>
